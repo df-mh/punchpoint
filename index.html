@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>PunchPoint — 社内パンチリスト作成ツール</title>
+<!-- アプリとして使うための設定（https:// のURLから開いたときだけ働く。ファイルを直接開く使い方には影響なし） -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F172A">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PunchPoint">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <!-- 外部ライブラリはすべてこのファイル内に内蔵（外部通信なし） -->
 <script>/* JSZip 3.10.1 (MIT) */
 /*!
@@ -3582,6 +3590,12 @@ async function migrateMultiPagePlans(){
 }
 
 openDb().then(async ()=>{ await migrateMultiPagePlans(); renderHome(); });
+</script>
+<script>
+// 電波のない現場でも起動できるように、https:// で開いたときだけアプリ本体を端末に保存する
+if('serviceWorker' in navigator && location.protocol === 'https:'){
+  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(err=>console.warn('SW登録失敗', err)); });
+}
 </script>
 </body>
 </html>
